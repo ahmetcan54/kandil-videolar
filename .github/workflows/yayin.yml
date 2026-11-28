@@ -4,6 +4,8 @@ on:
   # GitHub zamanlanmış görevleri tam saat/buçukta sıkça gecikiyor ya da atlanıyor (25-26.11'de yaşandı):
   # yoğun olmayan dakikalara yayılmış 6 deneme (TR 19:13-21:07). Hangisi önce çalışırsa yayınlar;
   # yayinla.py "bugün zaten yayınlandı" diyerek diğerlerinde çift yayını engeller.
+  # 27-28.11'de yine 8 saat gecikti / hiç çalışmadı: asıl tetik cron-job.org (19:05 TR, aksam=true
+  # ile workflow_dispatch); bu zamanlamalar yedek.
   schedule:
     - cron: "13 16 * * *"
     - cron: "29 16 * * *"
@@ -17,6 +19,10 @@ on:
         description: "Kuru çalıştır (yayınlama, yalnız sıradakini göster)"
         type: boolean
         default: true
+      aksam:
+        description: "Akşam yayını gibi davran (cron-job.org bunu kullanır: 18-23 TR dışında ve bu akşam yayın yapıldıysa çıkar)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,7 +47,8 @@ jobs:
           IG_ID: ${{ secrets.IG_ID }}
           IG_API: ${{ secrets.IG_API }}
           KURU: ${{ github.event_name == 'workflow_dispatch' && inputs.kuru || 'false' }}
-          OLAY: ${{ github.event_name }}
+          # aksam=true olan elle tetikleme (cron-job.org) zamanlanmış görev kurallarına uyar
+          OLAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.aksam) && 'schedule' || github.event_name }}
         run: python yayinla.py
       - name: Sonucu kuyruğa yaz
         if: always()

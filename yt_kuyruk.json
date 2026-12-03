@@ -237,5 +237,9 @@
    "made_for_kids": false,
    "durum": "bekliyor"
   }
- ]
+ ],
+ "erisim": {
+  "durum": "acik",
+  "zaman": "2026-12-03T14:23+03:00"
+ }
 }

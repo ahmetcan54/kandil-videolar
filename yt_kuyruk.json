@@ -236,6 +236,16 @@
    "kategori_id": 27,
    "made_for_kids": false,
    "durum": "bekliyor"
+  },
+  {
+   "etiket": "yt-musa-hizir",
+   "ad": "musa-hizir",
+   "yeni": false,
+   "durum": "yuklendi",
+   "elle": true,
+   "video_id": "g_PmwlPaJ04",
+   "link": "https://youtube.com/shorts/g_PmwlPaJ04",
+   "zaman": "2026-12-03T14:10+03:00"
   }
  ],
  "erisim": {

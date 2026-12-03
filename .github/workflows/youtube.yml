@@ -1,0 +1,51 @@
+name: YouTube yayını
+
+on:
+  # Instagram'daki gibi: GitHub zamanlaması gecikebilir; birkaç yedek deneme, yt_yayinla.py
+  # "bugün zaten yüklendi" diyerek çift yüklemeyi engeller. Saatler TR 20:07-22:19.
+  schedule:
+    - cron: "7 17 * * *"
+    - cron: "37 17 * * *"
+    - cron: "11 18 * * *"
+    - cron: "43 18 * * *"
+    - cron: "19 19 * * *"
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Kuru çalıştır (yüklemeden yalnız yetkiyi ve sıradakini göster)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests google-api-python-client google-auth
+      - name: Sıradaki videoyu YouTube'a yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KURU: ${{ github.event_name == 'workflow_dispatch' && inputs.kuru || 'false' }}
+          OLAY: ${{ github.event_name }}
+        run: python yt_yayinla.py
+      - name: Sonucu kuyruğa yaz
+        if: always()
+        run: |
+          git config user.name "kandil-yayin"
+          git config user.email "kandil-yayin@users.noreply.github.com"
+          git pull --rebase --quiet || true
+          git add yt_kuyruk.json
+          git diff --cached --quiet || (git commit -m "YouTube sonucu $(date -u +%F)" && git push)

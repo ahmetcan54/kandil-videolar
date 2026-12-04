@@ -50,10 +50,25 @@ jobs:
           # aksam=true olan elle tetikleme (cron-job.org) zamanlanmış görev kurallarına uyar
           OLAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.aksam) && 'schedule' || github.event_name }}
         run: python yayinla.py
+      # YouTube: kendi zamanlaması GitHub'da güvenilmez çıktı (4-5.12: yanlış saatlerde çalıştı, akşam slotları
+      # hiç tetiklenmedi). Instagram görevi cron-job.org ile güvenilir tetiklendiği için YouTube de burada koşar.
+      # Instagram hata verse de çalışır; yt_yayinla.py kendi günde-1 ve saat kurallarını uygular.
+      - run: pip install --quiet google-api-python-client google-auth
+        if: always()
+      - name: Sıradaki videoyu YouTube'a yükle
+        if: always()
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KURU: ${{ github.event_name == 'workflow_dispatch' && inputs.kuru || 'false' }}
+          OLAY: ${{ (github.event_name == 'workflow_dispatch' && inputs.aksam) && 'schedule' || github.event_name }}
+        run: python yt_yayinla.py
       - name: Sonucu kuyruğa yaz
         if: always()
         run: |
           git config user.name "kandil-yayin"
           git config user.email "kandil-yayin@users.noreply.github.com"
-          git add kuyruk.json
+          git add kuyruk.json yt_kuyruk.json
           git diff --cached --quiet || (git commit -m "Yayın sonucu $(date -u +%F)" && git push)

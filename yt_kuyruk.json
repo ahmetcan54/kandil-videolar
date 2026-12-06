@@ -294,7 +294,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "DpbZBBgCu_I",
+   "link": "https://youtube.com/shorts/DpbZBBgCu_I",
+   "zaman": "2026-12-06T19:06+03:00"
   },
   {
    "etiket": "yt-eyyub-sabir",
@@ -327,6 +330,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-05T02:08+03:00"
+  "zaman": "2026-12-06T19:06+03:00"
  }
 }

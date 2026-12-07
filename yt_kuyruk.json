@@ -325,7 +325,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "WAAkms-gnzc",
+   "link": "https://youtube.com/shorts/WAAkms-gnzc",
+   "zaman": "2026-12-07T19:06+03:00"
   },
   {
    "etiket": "yt-zekeriyya-dua",
@@ -359,6 +362,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-06T19:06+03:00"
+  "zaman": "2026-12-07T19:06+03:00"
  }
 }

@@ -357,7 +357,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "qEfWP4wwOeE",
+   "link": "https://youtube.com/shorts/qEfWP4wwOeE",
+   "zaman": "2026-12-08T19:06+03:00"
   },
   {
    "etiket": "yt-meryem-hurma",
@@ -389,6 +392,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-07T19:06+03:00"
+  "zaman": "2026-12-08T19:06+03:00"
  }
 }

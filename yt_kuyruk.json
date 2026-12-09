@@ -387,7 +387,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "MB4rSq4flYY",
+   "link": "https://youtube.com/shorts/MB4rSq4flYY",
+   "zaman": "2026-12-09T19:06+03:00"
   },
   {
    "etiket": "yt-hacer-sai",
@@ -422,6 +425,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-08T19:06+03:00"
+  "zaman": "2026-12-09T19:06+03:00"
  }
 }

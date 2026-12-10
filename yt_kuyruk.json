@@ -420,11 +420,14 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "9FjYYn08dvo",
+   "link": "https://youtube.com/shorts/9FjYYn08dvo",
+   "zaman": "2026-12-10T19:06+03:00"
   }
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-09T19:06+03:00"
+  "zaman": "2026-12-10T19:06+03:00"
  }
 }

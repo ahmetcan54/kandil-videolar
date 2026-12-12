@@ -481,7 +481,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "QoZihJRLS18",
+   "link": "https://youtube.com/shorts/QoZihJRLS18",
+   "zaman": "2026-12-12T19:06+03:00"
   },
   {
    "etiket": "yt-habese-hicret-necasi",
@@ -544,6 +547,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-11T19:06+03:00"
+  "zaman": "2026-12-12T19:06+03:00"
  }
 }

@@ -577,7 +577,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "jNVuI73xzpU",
+   "link": "https://youtube.com/shorts/jNVuI73xzpU",
+   "zaman": "2026-12-15T19:06+03:00"
   },
   {
    "etiket": "yt-yusuf-kavusma",
@@ -637,6 +640,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-14T19:07+03:00"
+  "zaman": "2026-12-15T19:06+03:00"
  }
 }

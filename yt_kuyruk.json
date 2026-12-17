@@ -638,7 +638,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "0GgsK7pFSrQ",
+   "link": "https://youtube.com/shorts/0GgsK7pFSrQ",
+   "zaman": "2026-12-17T19:06+03:00"
   },
   {
    "etiket": "yt-musa-asa-soru",
@@ -692,6 +695,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-16T19:06+03:00"
+  "zaman": "2026-12-17T19:06+03:00"
  }
 }

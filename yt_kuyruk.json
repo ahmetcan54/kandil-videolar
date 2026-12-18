@@ -663,7 +663,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "SrqeEO1bphg",
+   "link": "https://youtube.com/shorts/SrqeEO1bphg",
+   "zaman": "2026-12-18T19:06+03:00"
   },
   {
    "etiket": "yt-ebu-hureyre-sut",
@@ -721,6 +724,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-17T19:06+03:00"
+  "zaman": "2026-12-18T19:06+03:00"
  }
 }

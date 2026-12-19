@@ -693,7 +693,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "iUTZ10EqxCA",
+   "link": "https://youtube.com/shorts/iUTZ10EqxCA",
+   "zaman": "2026-12-19T19:06+03:00"
   },
   {
    "etiket": "yt-salavat-ahzab-ayeti",
@@ -797,6 +800,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-18T19:06+03:00"
+  "zaman": "2026-12-19T19:06+03:00"
  }
 }

@@ -722,7 +722,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "Sn3ZZgwn1l4",
+   "link": "https://youtube.com/shorts/Sn3ZZgwn1l4",
+   "zaman": "2026-12-20T19:06+03:00"
   },
   {
    "etiket": "yt-adem-yaratilis",
@@ -849,6 +852,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-19T19:06+03:00"
+  "zaman": "2026-12-20T19:06+03:00"
  }
 }

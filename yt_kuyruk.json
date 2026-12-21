@@ -748,7 +748,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "GItaM8RE0tQ",
+   "link": "https://youtube.com/shorts/GItaM8RE0tQ",
+   "zaman": "2026-12-21T19:07+03:00"
   },
   {
    "etiket": "yt-adem-yasak-agac",
@@ -901,6 +904,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-20T19:06+03:00"
+  "zaman": "2026-12-21T19:07+03:00"
  }
 }

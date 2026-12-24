@@ -97,8 +97,10 @@ def main():
             for v in videolar):
         print(f"{bugun}: bu akşam zaten bir video yayınlandı.")
         return 0
-    aday = sorted((v for v in videolar if v.get("durum") == "bekliyor" and v.get("tarih", "") <= bugun),
-                  key=lambda v: (v.get("tarih", ""), v.get("sira", 0)))
+    # Özel gün videosu (ör. Miraç Kandili, 2026-12-24): `gun` gelmeden yayınlanmaz, gelince sıranın önüne geçer.
+    aday = sorted((v for v in videolar if v.get("durum") == "bekliyor" and v.get("tarih", "") <= bugun
+                   and v.get("gun", "") <= bugun),
+                  key=lambda v: (not v.get("gun"), v.get("gun", ""), v.get("tarih", ""), v.get("sira", 0)))
     if not aday:
         print(f"{bugun}: yayınlanacak video yok.")
         return 0

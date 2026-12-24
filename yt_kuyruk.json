@@ -832,7 +832,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "-YcuQCDMrWw",
+   "link": "https://youtube.com/shorts/-YcuQCDMrWw",
+   "zaman": "2026-12-24T19:07+03:00"
   },
   {
    "etiket": "yt-musa-firavun-yumusak-soz",
@@ -958,6 +961,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-23T19:06+03:00"
+  "zaman": "2026-12-24T19:07+03:00"
  }
 }

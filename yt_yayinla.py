@@ -2,7 +2,8 @@
 
 Kuyruğu Ahmet'in bilgisayarı doldurur (yukle.py --kuyruga ...): video bu deponun release'ine konur,
 yt_kuyruk.json'a {etiket, video_url, baslik, aciklama, etiketler, yeni, durum: bekliyor} yazılır.
-Günde en fazla bir video; yeni üretilenler eski (geriye dönük) videolardan önce çıkar.
+Günde en fazla bir video; yeni üretilenler eski (geriye dönük) videolardan önce çıkar, pazar günleri
+bir eski video araya girer (özel gün videosu yine önce).
 Hata olursa TEKRAR DENEMEZ (çift yükleme riski): durum 'hata' olur, Ahmet karar verir.
 
 Gizli değerler: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Hiçbiri yazdırılmaz.
@@ -56,8 +57,12 @@ def main():
         print(f"{bugun}: bugün zaten bir video yüklendi.")
         return 0
     # Özel gün videosu (ör. Miraç Kandili, 2026-12-24): `gun` gelmeden yüklenmez, gelince sıranın önüne geçer.
+    # Pazar (2026-12-26, Ahmet: "haftada bir eski videoyu araya al"): o gün geriye dönük (yeni=False) video
+    # yeni videodan önce çıkar; özel gün videosu yine en önde. Eski kalmadıysa her zamanki gibi yeni video.
+    pazar = simdi.weekday() == 6
     aday = sorted((v for v in videolar if v.get("durum") == "bekliyor" and v.get("gun", "") <= bugun),
-                  key=lambda v: (not v.get("gun"), v.get("gun", ""), not v.get("yeni"), v.get("sira", 0)))
+                  key=lambda v: (not v.get("gun"), v.get("gun", ""),
+                                 bool(v.get("yeni")) if pazar else not v.get("yeni"), v.get("sira", 0)))
     if not aday:
         print(f"{bugun}: yüklenecek video yok.")
         return 0

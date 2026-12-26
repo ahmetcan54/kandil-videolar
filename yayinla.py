@@ -41,10 +41,26 @@ def istek(yontem, url, **kw):
     return veri
 
 
+VARSAYILAN_SES_ADI = "Kandil Kıssalar"
+
+
+def container_olustur(v, tok, uid):
+    """Reels container'ı. audio_name (2026-12-26): Reels'in ses sayfasında görünen ad; kuyruk kaydında yoksa
+    VARSAYILAN_SES_ADI. Instagram ses adını reddederse container bir kez ses adı olmadan kurulur
+    (container henüz yayın değildir, çift yayın riski yok)."""
+    veri = {"media_type": "REELS", "video_url": v["video_url"], "caption": v["caption"],
+            "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok}
+    ses_adi = (v.get("audio_name") or VARSAYILAN_SES_ADI).strip()
+    if ses_adi:
+        try:
+            return istek("POST", f"{API}/{SURUM}/{uid}/media", data={**veri, "audio_name": ses_adi})
+        except Hata as e:
+            print(f"  audio_name kabul edilmedi ({e}); ses adı olmadan yeniden deneniyor.")
+    return istek("POST", f"{API}/{SURUM}/{uid}/media", data=veri)
+
+
 def yayinla(v, tok, uid):
-    c = istek("POST", f"{API}/{SURUM}/{uid}/media", data={
-        "media_type": "REELS", "video_url": v["video_url"], "caption": v["caption"],
-        "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok})
+    c = container_olustur(v, tok, uid)
     cid = c.get("id")
     if not cid:
         raise Hata("Container kimliği gelmedi.")

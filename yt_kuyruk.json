@@ -887,7 +887,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "go3JUCXRg-Q",
+   "link": "https://youtube.com/shorts/go3JUCXRg-Q",
+   "zaman": "2026-12-26T19:06+03:00"
   },
   {
    "etiket": "yt-musa-deniz-yarilma",
@@ -1013,6 +1016,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-25T19:07+03:00"
+  "zaman": "2026-12-26T19:06+03:00"
  }
 }

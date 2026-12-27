@@ -44,23 +44,49 @@ def istek(yontem, url, **kw):
 VARSAYILAN_SES_ADI = "Kandil Kıssalar"
 
 
-def container_olustur(v, tok, uid):
+def container_olustur(v, tok, uid, kapakli=True):
     """Reels container'ı. audio_name (2026-12-26): Reels'in ses sayfasında görünen ad; kuyruk kaydında yoksa
-    VARSAYILAN_SES_ADI. Instagram ses adını reddederse container bir kez ses adı olmadan kurulur
+    VARSAYILAN_SES_ADI. cover_url (2026-12-27): profil ızgarasındaki kapak resmi (kuyruk kaydında varsa).
+    Instagram bir eki reddederse container o ek olmadan yeniden kurulur (önce yalnız ses adıyla, sonra yalnız kapakla, sonra eksiz)
     (container henüz yayın değildir, çift yayın riski yok)."""
     veri = {"media_type": "REELS", "video_url": v["video_url"], "caption": v["caption"],
             "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok}
+    ekler = {}
     ses_adi = (v.get("audio_name") or VARSAYILAN_SES_ADI).strip()
     if ses_adi:
+        ekler["audio_name"] = ses_adi
+    if kapakli and v.get("cover_url"):
+        ekler["cover_url"] = v["cover_url"]
+    denemeler = [ekler]
+    if len(ekler) == 2:  # biri reddedildiyse diğeri kalsın
+        denemeler += [{"audio_name": ekler["audio_name"]}, {"cover_url": ekler["cover_url"]}]
+    if ekler:
+        denemeler.append({})
+    for n, ek in enumerate(denemeler):
         try:
-            return istek("POST", f"{API}/{SURUM}/{uid}/media", data={**veri, "audio_name": ses_adi})
+            c = istek("POST", f"{API}/{SURUM}/{uid}/media", data={**veri, **ek})
+            v["kapak"] = "var" if "cover_url" in ek else "yok"
+            return c
         except Hata as e:
-            print(f"  audio_name kabul edilmedi ({e}); ses adı olmadan yeniden deneniyor.")
-    return istek("POST", f"{API}/{SURUM}/{uid}/media", data=veri)
+            if n == len(denemeler) - 1:
+                raise
+            print(f"  {', '.join(ek)} ile container kurulamadı ({e}); daha az ekle yeniden deneniyor.")
 
 
 def yayinla(v, tok, uid):
-    c = container_olustur(v, tok, uid)
+    """Kapaklı container işlenemezse (kapak resmi sorunlu olabilir) bir kez kapaksız denenir; yayın henüz olmadığı
+    için çift yayın riski yok."""
+    try:
+        return _yayinla(v, tok, uid, kapakli=True)
+    except Hata as e:
+        if not v.get("cover_url") or v.get("kapak") != "var" or "İşlenemedi" not in str(e):
+            raise
+        print(f"  kapaklı container işlenemedi ({e}); kapaksız yeniden deneniyor.")
+        return _yayinla(v, tok, uid, kapakli=False)
+
+
+def _yayinla(v, tok, uid, kapakli):
+    c = container_olustur(v, tok, uid, kapakli)
     cid = c.get("id")
     if not cid:
         raise Hata("Container kimliği gelmedi.")

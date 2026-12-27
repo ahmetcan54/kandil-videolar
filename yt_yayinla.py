@@ -107,6 +107,20 @@ def main():
                   "zaman": datetime.now(TR).isoformat(timespec="minutes")})
         print(f"Yüklendi: {v['link']}")
         kod = 0
+        if v.get("kapak_url"):  # kapak denemesi (2026-12-27): başarısızlığı yüklemeyi bozmaz
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    kyol = os.path.join(d, "kapak.jpg")
+                    with requests.get(v["kapak_url"], timeout=60) as r:
+                        r.raise_for_status()
+                        with open(kyol, "wb") as f:
+                            f.write(r.content)
+                    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(kyol, mimetype="image/jpeg")).execute()
+                v["kapak"] = "tamam"
+                print("Kapak yüklendi.")
+            except Exception as e:  # noqa: BLE001
+                v["kapak"] = f"hata: {type(e).__name__}: {str(e)[:160]}"
+                print(f"Kapak yüklenemedi: {v['kapak']}")
     except Exception as e:
         v.update({"durum": "hata", "hata": f"{type(e).__name__}: {str(e)[:200]}",
                   "zaman": datetime.now(TR).isoformat(timespec="minutes")})

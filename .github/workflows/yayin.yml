@@ -13,6 +13,11 @@ on:
     - cron: "11 17 * * *"
     - cron: "37 17 * * *"
     - cron: "7 18 * * *"
+    # Perşembe zikri (Ahmet, 2026-12-28): perşembe 18:00 TR yayın. Asıl tetik cron-job.org (perşembe 18:00,
+    # aksam=true); bunlar yedek (TR 18:01-18:41). Zikir çıkınca 19:05 tetiği "bu akşam yayın yapıldı" der.
+    - cron: "1 15 * * 4"
+    - cron: "19 15 * * 4"
+    - cron: "41 15 * * 4"
   workflow_dispatch:
     inputs:
       kuru:

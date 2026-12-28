@@ -917,8 +917,12 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor",
-   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/yt-musa-deniz-yarilma/musa-deniz-yarilma.kapak.jpg"
+   "durum": "yuklendi",
+   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/yt-musa-deniz-yarilma/musa-deniz-yarilma.kapak.jpg",
+   "video_id": "Jx18y3C7cmw",
+   "link": "https://youtube.com/shorts/Jx18y3C7cmw",
+   "zaman": "2026-12-28T19:06+03:00",
+   "kapak": "tamam"
   },
   {
    "etiket": "yt-ibrahim-yildiz-ay-gunes",
@@ -1097,6 +1101,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-27T19:07+03:00"
+  "zaman": "2026-12-28T19:06+03:00"
  }
 }

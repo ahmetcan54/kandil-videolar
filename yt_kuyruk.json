@@ -946,7 +946,10 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor"
+   "durum": "yuklendi",
+   "video_id": "aipToemiGvo",
+   "link": "https://youtube.com/shorts/aipToemiGvo",
+   "zaman": "2026-12-29T19:07+03:00"
   },
   {
    "etiket": "yt-ibrahim-kuslar",
@@ -1135,6 +1138,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-28T19:06+03:00"
+  "zaman": "2026-12-29T19:07+03:00"
  }
 }

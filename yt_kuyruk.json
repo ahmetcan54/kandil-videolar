@@ -973,8 +973,12 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor",
-   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/ibrahim-kuslar-36/ibrahim-kuslar.kapak.jpg"
+   "durum": "yuklendi",
+   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/ibrahim-kuslar-36/ibrahim-kuslar.kapak.jpg",
+   "video_id": "NIJMj3zYmt4",
+   "link": "https://youtube.com/shorts/NIJMj3zYmt4",
+   "zaman": "2026-12-30T19:08+03:00",
+   "kapak": "tamam"
   },
   {
    "etiket": "yt-ibrahim-misafirler",
@@ -1165,6 +1169,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-29T19:07+03:00"
+  "zaman": "2026-12-30T19:07+03:00"
  }
 }

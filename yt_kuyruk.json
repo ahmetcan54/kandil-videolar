@@ -1107,9 +1107,13 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor",
+   "durum": "yuklendi",
    "gun": "2026-12-31",
-   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/zikir-dile-hafif-41/zikir-dile-hafif.kapak.jpg"
+   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/zikir-dile-hafif-41/zikir-dile-hafif.kapak.jpg",
+   "video_id": "B2L6l6j1kXY",
+   "link": "https://youtube.com/shorts/B2L6l6j1kXY",
+   "zaman": "2026-12-31T18:02+03:00",
+   "kapak": "tamam"
   },
   {
    "etiket": "yt-mirac-bes-vakit",
@@ -1169,6 +1173,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-30T19:07+03:00"
+  "zaman": "2026-12-31T18:02+03:00"
  }
 }

@@ -1003,8 +1003,12 @@
    "containsSyntheticMedia": false,
    "kategori_id": 27,
    "made_for_kids": false,
-   "durum": "bekliyor",
-   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/ibrahim-misafirler-37/ibrahim-misafirler.kapak.jpg"
+   "durum": "yuklendi",
+   "kapak_url": "https://github.com/ahmetcan54/kandil-videolar/releases/download/ibrahim-misafirler-37/ibrahim-misafirler.kapak.jpg",
+   "video_id": "cUQ_k8_2n7g",
+   "link": "https://youtube.com/shorts/cUQ_k8_2n7g",
+   "zaman": "2027-01-01T19:07+03:00",
+   "kapak": "tamam"
   },
   {
    "etiket": "yt-ibrahim-ogul-teslimiyet",
@@ -1173,6 +1177,6 @@
  ],
  "erisim": {
   "durum": "acik",
-  "zaman": "2026-12-31T18:02+03:00"
+  "zaman": "2027-01-01T19:07+03:00"
  }
 }
